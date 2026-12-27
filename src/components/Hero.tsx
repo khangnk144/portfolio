@@ -1,7 +1,7 @@
 import { animate, motion, useInView } from 'framer-motion';
-import { ArrowDown, ArrowUpRight, MapPin } from 'lucide-react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { nameParts, profile, projects, publications, researchRole } from '../data/portfolio';
+import { nameParts, profile, projects, publications } from '../data/portfolio';
 import { researchDirections } from '../data/research-directions';
 import { HeroPortrait } from './HeroPortrait';
 import { TerminalLine } from './TerminalLine';
@@ -35,24 +35,13 @@ export function Hero() {
     <section id="home" className="px-5 pb-24 pt-32 sm:px-8 lg:px-10 lg:pb-32 lg:pt-40">
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-16 lg:grid-cols-[1.15fr_0.85fr]">
         <motion.div className="min-w-0" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease }}>
-          <a
-            href={researchRole.href}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1.5 font-mono text-xs text-muted transition-colors hover:text-rosewood"
-          >
-            <span className="size-1.5 rounded-full bg-pop" />
-            {researchRole.title}
-            <ArrowUpRight size={13} />
-          </a>
-
-          <h1 className="mt-6 whitespace-nowrap font-display text-[clamp(2.75rem,7vw,5.5rem)] font-light leading-none tracking-[-0.03em] text-ink">
+          <h1 className="whitespace-nowrap font-display text-[clamp(2.75rem,7vw,5.5rem)] font-light leading-none tracking-[-0.03em] text-ink">
             {nameParts.first} <em className="font-normal text-rosewood">{nameParts.last}</em>
           </h1>
 
-          <p className="mt-5 text-lg text-ink sm:text-xl">
-            {/* Non-breaking hyphens keep "Full-Stack" on one line. */}
-            {profile.headline.replace(' - ', ' · ').replaceAll('-', '‑')}
+          <p className="mt-5 max-w-xl text-base leading-7 text-ink sm:text-lg">
+            {/* Non-breaking hyphens and spaces keep "VNU-HCM" whole and each "|" off the start of a line. */}
+            {profile.headline.replaceAll('-', '\u2011').replaceAll(' |', '\u00a0|')}
             <span className="ml-1 text-pop">✦</span>
           </p>
 
@@ -61,10 +50,6 @@ export function Hero() {
           </div>
 
           <p className="mt-6 max-w-xl text-[0.95rem] leading-7 text-muted">{profile.intro}</p>
-          <p className="mt-3 flex max-w-xl items-start gap-2 text-sm text-muted">
-            <MapPin className="mt-0.5 shrink-0 text-rosewood" size={15} />
-            {profile.school}
-          </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <a
@@ -81,6 +66,15 @@ export function Hero() {
               className="inline-flex items-center gap-2 rounded-full border border-plum/20 bg-paper px-6 py-3 font-mono text-xs text-plum transition-colors hover:border-pop hover:text-pop"
             >
               github
+              <ArrowUpRight size={14} />
+            </a>
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-plum/20 bg-paper px-6 py-3 font-mono text-xs text-plum transition-colors hover:border-pop hover:text-pop"
+            >
+              linkedin
               <ArrowUpRight size={14} />
             </a>
           </div>

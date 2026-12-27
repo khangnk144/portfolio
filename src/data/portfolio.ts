@@ -3,9 +3,6 @@ import {
   Code2,
   Database,
   GitBranch,
-  GraduationCap,
-  HeartHandshake,
-  Lightbulb,
   Search,
   ScanLine,
   Sparkles,
@@ -32,12 +29,13 @@ export type SkillGroup = {
 
 export const profile = {
   name: 'Khang Nguyen',
-  headline: 'Computer Science Student - Full-Stack Developer',
-  school: 'University of Information Technology, VNU-HCM, Vietnam',
+  headline: 'Undergraduate Researcher @ CORE Lab | Computer Science @ UIT, VNU-HCM | Computer Vision & Multimodal Learning | WACV 2027',
   github: 'https://github.com/khangnk144',
-  roles: ['Computer Science Student', 'Research Intern', 'Curious Builder'],
+  linkedin: 'https://www.linkedin.com/in/khang-nguyen-58223b349/',
+  scholar: 'https://scholar.google.com/citations?user=iSLAygkAAAAJ',
+  roles: ['Computer Science Student', 'Undergraduate Researcher', 'Curious Builder'],
   intro:
-    'I am a third-year Computer Science student who enjoys turning thoughtful product ideas and research questions into clear, testable flows.',
+    'My research interests lie at the intersection of Computer Vision and Multimodal Learning, with a particular focus on image and video retrieval.',
 };
 
 const [firstName, ...lastNameParts] = profile.name.split(' ');
@@ -47,7 +45,7 @@ export const projectProcess =
   'These projects were built with an AI-assisted, vibe-coding development workflow. I am still growing my fluency in specific languages and frameworks, but I understand product flow, can inspect behavior carefully, and use that understanding to test, debug, and validate whether an implementation works.';
 
 export const researchRole = {
-  title: 'Research Intern at CORE Lab UIT',
+  title: 'Undergraduate Researcher at CORE Lab UIT',
   href: 'http://core.uit.edu.vn/',
   label: 'Computer Vision & Retrieval',
   text:
@@ -62,7 +60,16 @@ export const publications = [
     authors: ['Long Le', 'Khang Nguyen', 'Bao Tran', 'Thanh Duc Ngo'],
     equalContribution: ['Long Le', 'Khang Nguyen'],
     venue: 'WACV 2027',
-    status: 'Accepted',
+    status: 'Published',
+    paperUrl:
+      'https://openaccess.thecvf.com/content/WACV2027/html/Le_Evidence_Placement_Matters_Pixel-Grounded_Re-Ranking_for_Training-Free_Composed_Video_Retrieval_WACV_2027_paper.html',
+    bibtex: `@inproceedings{le2027evidence,
+  title={Evidence Placement Matters: Pixel-Grounded Re-Ranking for Training-Free Composed Video Retrieval},
+  author={Le, Long and Nguyen, Khang and Tran, Bao and Ngo, Thanh Duc},
+  booktitle={Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision},
+  pages={7528--7537},
+  year={2027}
+}`,
   },
 ];
 
@@ -75,22 +82,11 @@ export const navigation = [
   { label: 'Contact', href: '#contact' },
 ];
 
-export const aboutCards = [
-  {
-    title: 'Learning through systems',
-    text: 'I build from flows first: what users need, what should happen, how to test it, and where the implementation needs more careful checking.',
-    icon: GraduationCap,
-  },
-  {
-    title: 'Research curiosity',
-    text: 'I enjoy reading papers, comparing approaches, finding gaps, and turning open-ended questions into possible problem directions.',
-    icon: Lightbulb,
-  },
-  {
-    title: 'Careful validation',
-    text: 'Even when I use AI-assisted coding, I focus on understanding the flow well enough to review, test, and improve the result.',
-    icon: HeartHandshake,
-  },
+export const aboutParagraphs = [
+  'I’m a third-year Computer Science undergraduate at the University of Information Technology, VNU-HCM, Vietnam, and a student researcher at CORE Lab.',
+  'My research interests lie at the intersection of Computer Vision and Multimodal Learning, with a particular focus on image and video retrieval. I’m especially interested in how vision-language models understand visual content, interpret human intent, and use visual evidence to improve retrieval accuracy.',
+  'At CORE Lab, I co-developed PiL-RANK, a training-free approach to composed video retrieval. Our work, for which I am a co-first author, has been published at the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV 2027).',
+  'I’m currently exploring conversational visual retrieval, video understanding, and multimodal reasoning, with the long-term goal of pursuing a PhD in Computer Vision.',
 ];
 
 export const projects: Project[] = [

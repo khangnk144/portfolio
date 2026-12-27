@@ -14,17 +14,28 @@ export function Contact() {
             Let us connect <em className="text-petal">through code.</em>
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-[0.95rem] leading-7 text-white/70">
-            I am always happy to share what I am building and keep learning from thoughtful projects.
+            I’m always happy to connect with fellow researchers and explore opportunities for research internships and collaborations.
           </p>
-          <a
-            href={profile.github}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-10 inline-flex items-center gap-2 rounded-full bg-ivory px-7 py-3.5 text-sm font-medium text-plum transition-colors hover:bg-petal"
-          >
-            <span className="font-mono text-xs">$ open {profile.github.replace(/^https?:\/\//, '')}</span>
-            <ArrowUpRight size={15} />
-          </a>
+          <div className="mt-10 flex flex-wrap justify-center gap-3">
+            <a
+              href={profile.github}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-ivory px-7 py-3.5 text-sm font-medium text-plum transition-colors hover:bg-petal"
+            >
+              <span className="font-mono text-xs">$ open {profile.github.replace(/^https?:\/\//, '')}</span>
+              <ArrowUpRight size={15} />
+            </a>
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-ivory/40 px-7 py-3.5 text-sm font-medium text-ivory transition-colors hover:border-petal hover:text-petal"
+            >
+              <span className="font-mono text-xs">$ open linkedin</span>
+              <ArrowUpRight size={15} />
+            </a>
+          </div>
         </div>
       </Reveal>
 

@@ -112,7 +112,14 @@ export function ResearchInterests() {
                     <strong className="font-semibold">
                       {composedPublication.venue} · {composedPublication.status}:
                     </strong>{' '}
-                    {composedPublication.title}
+                    <a
+                      href={composedPublication.paperUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline decoration-rosewood/40 underline-offset-4 hover:decoration-rosewood"
+                    >
+                      {composedPublication.title}
+                    </a>
                     {composedPublication.equalContribution.includes(profile.name) ? (
                       <span className="text-muted"> (co-first author)</span>
                     ) : null}

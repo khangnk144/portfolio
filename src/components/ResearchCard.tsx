@@ -1,5 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
 import { profile, publications, researchRole } from '../data/portfolio';
+import { CiteBibtex } from './CiteBibtex';
 
 export function ResearchCard() {
   return (
@@ -21,7 +22,18 @@ export function ResearchCard() {
       <p className="mt-3 max-w-xl text-[0.95rem] leading-7 text-muted">{researchRole.text}</p>
 
       <div className="mt-auto pt-10">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-muted">Publication</p>
+        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-3">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">Publication</p>
+          <a
+            href={profile.scholar}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1 text-sm text-muted transition-colors hover:text-rosewood"
+          >
+            Google Scholar
+            <ArrowUpRight size={14} />
+          </a>
+        </div>
         <ul className="grid gap-3">
           {publications.map((pub) => (
             <li key={pub.title} className="rounded-xl bg-blush/60 p-5">
@@ -47,6 +59,18 @@ export function ResearchCard() {
               {pub.equalContribution.length > 1 ? (
                 <p className="mt-1 text-xs text-muted">* Equal contribution (co-first authors)</p>
               ) : null}
+              <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-3">
+                <a
+                  href={pub.paperUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 text-sm font-medium text-rosewood underline-offset-4 hover:underline"
+                >
+                  Read paper
+                  <ArrowUpRight size={14} />
+                </a>
+                <CiteBibtex bibtex={pub.bibtex} />
+              </div>
             </li>
           ))}
         </ul>

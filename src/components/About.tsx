@@ -1,4 +1,4 @@
-import { aboutCards } from '../data/portfolio';
+import { aboutParagraphs } from '../data/portfolio';
 import { ResearchCard } from './ResearchCard';
 import { Reveal } from './Reveal';
 import { SectionHeading } from './SectionHeading';
@@ -11,31 +11,22 @@ export function About() {
         eyebrow="About"
         title={
           <>
-            Building thoughtful products while <em className="text-rosewood">learning deeply.</em>
+            Visual retrieval that understands <em className="text-rosewood">what you mean.</em>
           </>
         }
       />
 
       <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1.15fr_0.85fr]">
         <Reveal>
-          <ResearchCard />
+          <div className="grid gap-5 text-base leading-8 text-muted">
+            {aboutParagraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
         </Reveal>
 
         <Reveal delay={0.1}>
-          <ul className="border-t border-line">
-            {aboutCards.map((card) => {
-              const Icon = card.icon;
-              return (
-                <li key={card.title} className="flex gap-4 border-b border-line py-6">
-                  <Icon size={20} className="mt-1 shrink-0 text-rosewood" />
-                  <div>
-                    <h3 className="font-display text-xl text-ink">{card.title}</h3>
-                    <p className="mt-2 text-[0.95rem] leading-7 text-muted">{card.text}</p>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
+          <ResearchCard />
         </Reveal>
       </div>
     </section>
